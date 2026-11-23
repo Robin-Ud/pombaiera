@@ -32,7 +32,7 @@ python3 jogo_pombo.py --auto best     # teste: sempre a melhor escolha
 - `web/img/` — ilustrações em webp; imagem nova também entra no `FILES` do `web/sw.js` (senão não abre offline)
   - desenhos do grupo: `pombo` (narrador e tela inicial), `pombo-joinha`/`pombo-bravo` (narram o resultado bom/ruim
     e a tela final), `filhote` (ovo surpresa), `pombo-boxeador` (subida de faixa), `duelo` (q01), `parque`
-  - `cenario-dia`, `cenario-tarde`, `cenario-por-do-sol` — fundo da partida, **gerados por IA** (dizer no
+  - `cenario-dia`, `cenario-tarde`, `cenario-por-do-sol` — fundo da tela inicial (sempre o dia) e da partida, **gerados por IA** (dizer no
     relatório); o dia passa a cada terço das rodadas
 - `metricas/` — métricas anônimas de partida no Supabase (sem dado pessoal); veja o `LEIA-ME.md`
 - `Perguntas jogo do pombo.md` — o texto original das perguntas

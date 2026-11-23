@@ -215,6 +215,9 @@ if (typeof document !== "undefined") {
   function show(id) {
     $$(".screen").forEach((s) => s.classList.toggle("active", s.id === id));
     document.body.classList.toggle("em-jogo", id === "screen-game");
+    // A tela inicial também fica sobre o cenário, sempre de manhã (a partida começa de manhã).
+    document.body.classList.toggle("no-inicio", id === "screen-start");
+    if (id === "screen-start") $$(".cena").forEach((c, i) => c.classList.toggle("on", i === 0));
     scrollTo(0, 0);
   }
 

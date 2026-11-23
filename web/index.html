@@ -11,12 +11,12 @@
   <link rel="manifest" href="manifest.webmanifest">
   <link rel="icon" href="icons/icon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
-  <link rel="stylesheet" href="style.css?v=12">
+  <link rel="stylesheet" href="style.css?v=13">
 </head>
-<body>
-  <!-- Cenário de fundo da partida: o dia passa conforme as rodadas (game.js troca a classe .on) -->
+<body class="no-inicio">
+  <!-- Cenário de fundo da tela inicial e da partida: o dia passa conforme as rodadas (game.js troca a classe .on) -->
   <div id="cenario" class="cenario" aria-hidden="true">
-    <div class="cena cena-dia"></div>
+    <div class="cena cena-dia on"></div>
     <div class="cena cena-tarde"></div>
     <div class="cena cena-por-do-sol"></div>
   </div>
@@ -40,7 +40,7 @@
     <button id="btn-start" class="btn-big">Começar <kbd>Enter</kbd></button>
     <button id="btn-install" class="btn-big btn-secondary hidden">Instalar app</button>
     <p id="install-hint" class="install-hint hidden">No iPhone: toque em Compartilhar e depois em <b>Adicionar à Tela de Início</b>.</p>
-    <p class="creditos">Desenhos feitos pelo grupo. Os cenários de fundo da partida foram gerados por IA.</p>
+    <p class="creditos">Desenhos feitos pelo grupo. Os cenários de fundo foram gerados por IA.</p>
   </section>
 
   <!-- Jogo -->
@@ -135,8 +135,8 @@
     </div>
   </div>
 
-  <script src="metrics.js?v=12"></script>
-  <script src="perguntas.js?v=12"></script>
-  <script src="game.js?v=12"></script>
+  <script src="metrics.js?v=13"></script>
+  <script src="perguntas.js?v=13"></script>
+  <script src="game.js?v=13"></script>
 </body>
 </html>

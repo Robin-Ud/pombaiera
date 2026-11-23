@@ -1,14 +1,14 @@
 // Guarda o jogo no aparelho para abrir sem internet.
 // Responde do cache e atualiza em segundo plano. Quando sai versão nova (CACHE muda), o service worker
 // novo assume e recarrega as abas abertas: quem abriu com a versão velha já cai na nova, sem abrir de novo.
-const CACHE = "pombo-v8";
+const CACHE = "pombo-v9";
 const FILES = [
   "./",
   "index.html",
-  "style.css?v=12",
-  "metrics.js?v=12",
-  "game.js?v=12",
-  "perguntas.js?v=12",
+  "style.css?v=13",
+  "metrics.js?v=13",
+  "game.js?v=13",
+  "perguntas.js?v=13",
   "manifest.webmanifest",
   "icons/icon-192.png",
   "icons/icon-512.png",

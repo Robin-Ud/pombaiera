@@ -32,7 +32,7 @@ window.PERGUNTAS = {
         "note": null
       },
       "feedback": [
-        "Pru-pru... nós pombos buscamos sempre manter uma quantidade maior de indivíduos jovens, é o que permite nosso crescimento populacional. Chamamos isso de Pirâmide Etária de Base Larga.",
+        "Pru-pru... nós pombos tendemos a manter uma quantidade maior de indivíduos jovens, é o que permite nosso crescimento populacional. Chamamos isso de Pirâmide Etária de Base Larga.",
         "Pru-pru... disponibilidade de alimentos, presença de predadores, condições sanitárias, tudo isso afeta a pirâmide, para o bem ou para o mal.",
         "Pru-pru... Bem-te-vis são onívoros, isso significa que possuem uma dieta variada, e nessa variedade ovos de pombos podem se tornar iguarias ocasionais. Melhor evitá-los!"
       ],
@@ -59,7 +59,7 @@ window.PERGUNTAS = {
       "feedback": [
         "Pru-pru... todas as espécies possuem suas próprias taxas de fecundidade de acordo com o número de ovos ou filhotes gerados em um dado período de tempo.",
         "Pru-pru... muitos fatores estão envolvidos nessa questão: abundância de alimentos com alto teor calórico, clima quente e ameno, disponibilidade de abrigos artificiais, presença de doenças ou parasitas e outras coisinhas também...",
-        "Pru-pru... pombos podem por até 4 ovos por ninhada, com duas ou mais posturas por ano. Em ambientes favoráveis, com muito alimento calórico e clima quente, somos capazes de uma taxa de fecundidade maior. Por isso somos o sucesso das cidades!"
+        "Pru-pru... pombos podem pôr até 2 ovos por ninhada, com duas ou mais posturas por ano. Em ambientes favoráveis, com muito alimento calórico e clima quente, somos capazes de uma taxa de fecundidade maior. Por isso somos o sucesso das cidades!"
       ],
       "tier": 1
     },
@@ -225,7 +225,7 @@ window.PERGUNTAS = {
       },
       "feedback": [
         "Pru-pru... adultos são como o saldo do banco: mesmo com o salário atrasado, a conta não zera de um dia para o outro. Nós vivemos vários anos, então o bando parece o mesmo mesmo depois que o problema começou.",
-        "Pru-pru... quem sente a crise primeiro são os filhotes: sem comida, nascem menos e sobrevivem menos. Contar adultos mostra o passado do bando, contar filhotes mostra o presente.",
+        "Pru-pru... quem sente a crise primeiro são os filhotes: sem comida, sobrevivem menos. Contar adultos mostra o passado do bando, contar filhotes mostra o presente.",
         "Pru-pru... quer saber se o bando vai bem? Olhe para os pombinhos!"
       ],
       "tier": 6
@@ -233,25 +233,25 @@ window.PERGUNTAS = {
     {
       "id": "q10",
       "category": "Regulação populacional - Defasagem temporal",
-      "scenario": "O bando bombou nos últimos meses e tinha pombo por todo lado! Agora um casal de falcões acabou de fazer ninho na torre da igreja, bem em frente à praça. Só que a comida está diminuindo e o bando já começou a encolher. O que fazer?",
+      "scenario": "O bando bombou nos últimos meses e tinha pombo por todo lado! Agora um casal de gaviões acabou de fazer ninho na torre da igreja, bem em frente à praça. Só que a comida está diminuindo e o bando já começou a encolher. O que fazer?",
       "option_a": {
-        "label": "Ficar tranquilo: com menos pombos no cardápio, os falcões logo vão embora",
+        "label": "Ficar tranquilo: com menos pombos no cardápio, os gaviões logo vão embora",
         "effect": "loss",
         "note": null
       },
       "option_b": {
-        "label": "Passar a descansar e dormir em lugares cobertos e escondidos, porque os falcões devem ficar por um tempo mesmo com menos pombos",
+        "label": "Passar a descansar e dormir em lugares cobertos e escondidos, porque os gaviões devem ficar por um tempo mesmo com menos pombos",
         "effect": "gain",
         "note": null
       },
       "feedback": [
-        "Pru-pru... os predadores também têm defasagem! Os falcões chegaram depois da fartura de pombos e vão demorar para ir embora depois que ela acabar, ainda mais com filhotes para alimentar.",
-        "Pru-pru... isso pode dar um combo terrível: fome e falcão ao mesmo tempo. A população de predadores sobe e desce atrás da população de presas, sempre um passinho atrasado.",
-        "Pru-pru... quando o falcão chegar, olho aberto e poleiro escondido!"
+        "Pru-pru... os predadores também têm defasagem! Os gaviões chegaram depois da fartura de pombos e vão demorar para ir embora depois que ela acabar, ainda mais com filhotes para alimentar.",
+        "Pru-pru... isso pode dar um combo terrível: fome e gavião ao mesmo tempo. A população de predadores sobe e desce atrás da população de presas, sempre um passinho atrasado.",
+        "Pru-pru... quando o gavião chegar, olho aberto e poleiro escondido!"
       ],
       "risco": {
-        "azar": "Um falcão descobriu o esconderijo e pegou um pombo distraído.",
-        "sorte": "Os falcões foram caçar em outra praça por uns dias."
+        "azar": "Um gavião descobriu o esconderijo e pegou um pombo distraído.",
+        "sorte": "Os gaviões foram caçar em outra praça por uns dias."
       },
       "tier": 6
     },
@@ -270,7 +270,7 @@ window.PERGUNTAS = {
         "note": null
       },
       "feedback": [
-        "Pru-pru... a defasagem funciona nos dois sentidos! A população demora para sentir a comida acabar e também demora para sentir a comida voltar. O ovo leva uns 18 dias para chocar, o filhote leva cerca de um mês para voar e uns 6 meses para ter os próprios ovos.",
+        "Pru-pru... a defasagem funciona nos dois sentidos! A população demora para sentir a comida acabar e também demora para sentir a comida voltar.",
         "Pru-pru... por isso o tamanho do bando hoje mostra o que aconteceu meses atrás, e não como a praça está agora.",
         "Pru-pru... nem todo problema se resolve voando para longe. Às vezes o segredo é ficar e chocar!"
       ],
@@ -312,7 +312,7 @@ window.PERGUNTAS = {
         "note": null
       },
       "feedback": [
-        "Pru-pru... os fatores dependentes da densidade funcionam nos dois sentidos! Quando o bando encolhe, sobra comida e ninho para cada um, a briga diminui e as doenças se espalham mais devagar. Nascem mais filhotes e mais deles sobrevivem.",
+        "Pru-pru... os fatores dependentes da densidade funcionam nos dois sentidos! Quando o bando encolhe, sobra comida e ninho para cada um, a briga diminui e as doenças se espalham mais devagar. E mais filhotes sobrevivem.",
         "Pru-pru... é assim que o bando se regula sozinho: se aperta demais, o crescimento freia. Se sobra espaço, o crescimento acelera, como um elástico que sempre volta para o tamanho que a praça aguenta.",
         "Pru-pru... pouco pombo e muita comida? Bora botar ovos!"
       ],
@@ -333,8 +333,8 @@ window.PERGUNTAS = {
         "note": "cada pombo come bem e tem energia de sobra para ovos e filhotes"
       },
       "feedback": [
-        "Pru-pru... quando um pombo disputa comida com outro pombo, isso se chama Competição Intraespecífica. \"Intra\" quer dizer \"dentro\": a briga acontece dentro da mesma espécie. Todo mundo ali come as mesmas coisas e quer a mesma pilha, então ninguém leva vantagem, só divide.",
-        "Pru-pru... e essa briga pesa mais quando tem pombo demais junto! Quanto mais bicos na mesma pilha, menos sobra para cada um. Por isso ela é um Fator Dependente da Densidade (densidade é quantos pombos cabem num pedaço de chão). No aperto, cada pombo fica magrinho, bota menos ovos e os filhotes crescem fracos.",
+        "Pru-pru... quando um pombo disputa comida com outro pombo, isso se chama Competição Intraespecífica. \"Intra\" quer dizer \"dentro\": a briga acontece dentro da mesma espécie.",
+        "Pru-pru... e essa briga pesa mais quando tem pombo demais junto! Quanto mais bicos na mesma pilha, menos sobra para cada um. No aperto, cada pombo fica magrinho, bota menos ovos e os filhotes crescem fracos.",
         "Pru-pru... antes de mergulhar na pilha, conte os bicos!"
       ],
       "risco": {
@@ -585,7 +585,7 @@ window.PERGUNTAS = {
       },
       "feedback": [
         "Pru-pru... quando um jovem deixa o lugar onde nasceu para fazer ninho em outro, isso se chama Dispersão.",
-        "Pru-pru... em colônia lotada, mais ovos quebram e menos filhotes crescem. Em estudos, jovens que se mudam para colônias mais vazias criam filhotes com mais sucesso.",
+        "Pru-pru... em colônia lotada, mais competição e menos filhotes crescem. Jovens pombos têm grande chance de sucesso ao mudar de colônia.",
         "Pru-pru... casa de família é boa, mas espaço também vale ouro. Ninho com folga, filhote feliz!"
       ],
       "tier": 1
@@ -627,7 +627,7 @@ window.PERGUNTAS = {
       },
       "feedback": [
         "Pru-pru... a Temporada Reprodutiva é o período em que o casal cria filhotes. A nossa é bem longa: criamos o ano todo, com pico na época mais quente.",
-        "Pru-pru... casais que começam cedo e param tarde fazem mais ninhadas, e mais filhotes deles chegam a virar reprodutores.",
+        "Pru-pru... casais que trabalham de cedo e só param tarde fazem mais ninhadas, e mais filhotes deles chegam a virar reprodutores.",
         "Pru-pru... quem chega cedo pega o ninho e a comida. Seja pontual!"
       ],
       "tier": 1
@@ -765,12 +765,12 @@ window.PERGUNTAS = {
       "option_a": {
         "label": "Comer sozinho num canto afastado, para não chamar atenção",
         "effect": "loss",
-        "note": "sozinho, o pombo demora mais a ver o falcão e é o alvo mais fácil"
+        "note": "sozinho, o pombo demora mais a ver o gavião e é o alvo mais fácil"
       },
       "option_b": {
         "label": "Comer junto do bando, de olho na movimentação dos outros",
         "effect": "gain",
-        "note": "com mais olhos vigiando, o falcão é visto mais cedo e fica mais difícil capturar alguém"
+        "note": "com mais olhos vigiando, o gavião é visto mais cedo e fica mais difícil capturar alguém"
       },
       "feedback": [
         "Pru-pru... Mortalidade é a taxa de pombos que morrem em certo tempo, e uma das causas é a predação.",
@@ -887,21 +887,21 @@ window.PERGUNTAS = {
     {
       "id": "q40",
       "category": "Competição interespecífica",
-      "scenario": "Debaixo de uma árvore caiu um sanduíche amassado: migalhas minúsculas se espalharam ao redor, e um bando de pardais já está em cima delas, rápido e ligeiro. No meio, sobraram pedaços grandes demais para o bico fino deles, quase intocados. Pra onde ir?",
+      "scenario": "Debaixo de uma árvore caiu um sanduíche amassado: migalhas minúsculas se espalharam ao redor, e um bando de pardais já está em cima delas, rápido e ligeiro. No meio, sobraram pedaços grandes, quase intocados. Pra onde ir?",
       "option_a": {
         "label": "Mergulhar nas migalhas junto com os pardais, porque eles já estão lá e parece ser bom",
         "effect": "loss",
         "note": "os pardais são rápidos e levam a melhor nas migalhas miúdas, sobra pouco e cada pombo come mal"
       },
       "option_b": {
-        "label": "Focar nos pedaços grandes, que o bico fino do pardal não dá conta",
+        "label": "Focar nos pedaços grandes",
         "effect": "gain",
         "note": "comida garantida sem disputa, e o bando come bem"
       },
       "feedback": [
-        "Pru-pru... quando duas espécies diferentes brigam pelo mesmo alimento, isso é Competição Interespecífica. Pardal é outra espécie, e migalha miúda é prato dele.",
-        "Pru-pru... nosso bico é mais forte: dá pra quebrar pedaço grande que pardal nenhum consegue. Comida diferente, menos briga.",
-        "Pru-pru... quem disputa migalha com pardal perde tempo. Vá de pedação!"
+        "Pru-pru... quando duas espécies diferentes brigam pelo mesmo alimento, isso é Competição Interespecífica.",
+        "Pru-pru... se há pedações sobrando, vá atrás deles.",
+        "Pru-pru... quem disputa migalha com pardal perde tempo."
       ],
       "tier": 9
     },

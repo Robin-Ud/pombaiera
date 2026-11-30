@@ -679,7 +679,11 @@ end $$;
 
 do $$
 begin
-  if to_regproc('cron.schedule') is null then
+  -- Tem que ser `to_regprocedure` com a assinatura inteira, NÃO `to_regproc('cron.schedule')`:
+  -- `cron.schedule` tem mais de uma sobrecarga, e `to_regproc` devolve NULL quando o nome é
+  -- ambíguo. Com `to_regproc` este bloco achava que o pg_cron não existia e pulava a faxina
+  -- em silêncio, mesmo com a extensão instalada.
+  if to_regprocedure('cron.schedule(text,text,text)') is null then
     raise notice 'pg_cron não instalado: `public.limpar_inativos()` não foi agendada.';
     return;
   end if;

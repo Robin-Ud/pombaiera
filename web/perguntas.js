@@ -40,7 +40,8 @@ window.PERGUNTAS = {
         "azar": "Mesmo com o ninho vigiado, o bem-te-vi aproveitou um descuido e levou um ovo.",
         "sorte": "O bem-te-vi achou um lanche mais fácil em outro lugar e deixou os ovos em paz."
       },
-      "tier": 0
+      "tier": 0,
+      "chefao_ok": true
     },
     {
       "id": "q02",
@@ -136,7 +137,8 @@ window.PERGUNTAS = {
         "azar": "No lugar seguro a comida era pouca, e os mais fracos passaram fome.",
         "sorte": "O semáforo fechou bem na hora e o bando beliscou sem ninguém se machucar."
       },
-      "tier": 3
+      "tier": 3,
+      "chefao_ok": true
     },
     {
       "id": "q06",
@@ -253,7 +255,8 @@ window.PERGUNTAS = {
         "azar": "Um gavião descobriu o esconderijo e pegou um pombo distraído.",
         "sorte": "Os gaviões foram caçar em outra praça por uns dias."
       },
-      "tier": 6
+      "tier": 6,
+      "chefao_ok": true
     },
     {
       "id": "q11",
@@ -366,7 +369,8 @@ window.PERGUNTAS = {
         "azar": "Uma ventania forte derrubou um ovo da marquise.",
         "sorte": "Nenhum gato ou rato passou por ali nesta temporada."
       },
-      "tier": 8
+      "tier": 8,
+      "chefao_ok": true
     },
     {
       "id": "q16",
@@ -412,7 +416,8 @@ window.PERGUNTAS = {
         "azar": "A chuva veio de lado e molhou até o cantinho abrigado.",
         "sorte": "A frente fria mudou de rumo e passou longe do bairro."
       },
-      "tier": 8
+      "tier": 8,
+      "chefao_ok": true
     },
     {
       "id": "q18",
@@ -521,7 +526,8 @@ window.PERGUNTAS = {
         "azar": "A padaria fechou no feriado e a saída de ar esfriou.",
         "sorte": "A noite foi bem menos fria do que parecia."
       },
-      "tier": 9
+      "tier": 9,
+      "chefao_ok": true
     },
     {
       "id": "q23",
@@ -1072,6 +1078,32 @@ window.PERGUNTAS = {
         "Pru-pru... inspiração é bom, cópia nem sempre serve. Cada bicho no seu sistema!"
       ],
       "tier": 2
+    },
+    {
+      "id": "q49",
+      "category": "Regulação populacional - Fatores dependentes da densidade",
+      "chefao": true,
+      "scenario": "O Gavião Fantasma mergulha do céu de uma vez só. O bando inteiro levanta voo em pânico e, no susto, cada pombo quer ir para um lado:",
+      "option_a": {
+        "label": "Manter o bando junto e voar em bloco fechado",
+        "effect": "gain",
+        "note": "Num bando de 50, a chance de o gavião escolher logo você é de 1 em 50."
+      },
+      "option_b": {
+        "label": "Cada um por si: espalhar e se esconder sozinho",
+        "effect": "loss",
+        "note": null
+      },
+      "feedback": [
+        "Pru-pru... bando fechado é defesa. Quanto mais pombos voando juntos, menor a chance de o gavião pegar logo você: é o efeito de diluição.",
+        "Pru-pru... e muitos olhos enxergam o perigo antes. O bloco voando junto ainda confunde a mira do gavião, que precisa travar num alvo só para atacar.",
+        "Pru-pru... repare que aqui a densidade joga a nosso favor. Nem todo fator dependente da densidade é ruim: bando grande significa menos risco para cada um de nós, enquanto bando grande na hora da comida significa briga e fome. Depende do que está em jogo!"
+      ],
+      "risco": {
+        "azar": "O gavião travou a mira em você mesmo no meio do bando e arrancou um companheiro do bloco.",
+        "sorte": "Sozinho e exposto, você deu sorte: o gavião errou o bote e foi atrás de outro alvo."
+      },
+      "tier": 9
     }
   ]
 };

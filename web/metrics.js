@@ -17,8 +17,10 @@ const Metrics = (() => {
   const BATCH = 100;
 
   const params = new URLSearchParams(location.search);
-  // Partidas de teste (?auto, ?seed, ?debug) não entram nas estatísticas.
-  const enabled = !!(SUPABASE_URL && SUPABASE_KEY) && !["auto", "seed", "debug"].some((p) => params.has(p));
+  // Partidas de teste (?auto, ?seed, ?debug, ?chefao) não entram nas estatísticas.
+  // ?chefao força a luta contra o chefão sem falar com o servidor, para dar para testar a luta
+  // sem esperar ela aparecer de verdade.
+  const enabled = !!(SUPABASE_URL && SUPABASE_KEY) && !["auto", "seed", "debug", "chefao"].some((p) => params.has(p));
 
   function uuid() {
     if (crypto.randomUUID) return crypto.randomUUID();

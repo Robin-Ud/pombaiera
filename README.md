@@ -32,6 +32,9 @@ python3 jogo_pombo.py --auto best     # teste: sempre a melhor escolha
 - `web/img/` — ilustrações em webp; imagem nova também entra no `FILES` do `web/sw.js` (senão não abre offline)
   - desenhos do grupo: `pombo` (narrador e tela inicial), `pombo-joinha`/`pombo-bravo` (narram o resultado bom/ruim
     e a tela final), `filhote` (ovo surpresa), `pombo-boxeador` (subida de faixa), `duelo` (q01), `parque`
+  - `logo` — a logo do jogo ("O JOGO DO POMBO", com o pombo dentro do Ó final); os ícones do app em
+    `web/icons/` são o pombo recortado dessa logo, achatado contra o fundo `#16292e`. O `icon-maskable-512.png`
+    deixa ~10% de margem de cada lado, senão o Android corta o bico ao recortar no formato dele
   - `cenario-dia`, `cenario-tarde`, `cenario-por-do-sol` — fundo da tela inicial (sempre o dia) e da partida, **gerados por IA** (dizer no
     relatório); o dia passa a cada terço das rodadas
 - `metricas/` — métricas anônimas de partida no Supabase (sem dado pessoal); veja o `LEIA-ME.md`

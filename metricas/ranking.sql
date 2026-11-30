@@ -310,7 +310,10 @@ begin
     return jsonb_build_object('ok', false, 'erro', 'escolhe outro nome');
   end if;
 
-  select id, senha_hash, token, melhor_pop, chefoes, erros, erro_em
+  -- Traz o `nome` guardado, não o que a pessoa acabou de digitar: quem se cadastrou como
+  -- "Matheus" e entra digitando "matheus" tem que ver no jogo o mesmo nome que aparece no
+  -- placar, senão parece que entrou na conta errada.
+  select id, nome, senha_hash, token, melhor_pop, chefoes, erros, erro_em
     into j
   from public.jogadores
   where nome_norm = v_norm
@@ -342,7 +345,7 @@ begin
        set erros = 0, erro_em = null, visto_em = now()
      where id = j.id;
     return jsonb_build_object(
-      'ok', true, 'novo', false, 'token', j.token, 'nome', v_nome,
+      'ok', true, 'novo', false, 'token', j.token, 'nome', j.nome,
       'melhor_pop', j.melhor_pop, 'chefoes', j.chefoes
     );
   end if;

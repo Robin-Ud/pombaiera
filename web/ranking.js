@@ -373,8 +373,31 @@ const Ranking = (() => {
 
   // ---------- ligações ----------
   $("#btn-login").onclick = fazerLogin;
+  // Mostrar/esconder a palavra-chave. Existe por causa do sorteio: de nada adianta sortear uma
+  // palavra que a pessoa não consegue ler para anotar, ainda mais sem jeito de recuperar depois.
+  function verSenha(mostrar) {
+    const campo = $("#login-senha");
+    const btn = $("#btn-ver-senha");
+    campo.type = mostrar ? "text" : "password";
+    btn.textContent = mostrar ? "🙈" : "👁";
+    btn.setAttribute("aria-pressed", mostrar ? "true" : "false");
+    btn.title = mostrar ? "Esconder a palavra-chave" : "Mostrar a palavra-chave";
+  }
+
+  $("#btn-ver-senha").onclick = () => verSenha($("#login-senha").type === "password");
+
   $("#btn-sortear-senha").onclick = () => {
     $("#login-senha").value = [sorteia(BICHOS), sorteia(LUGARES), sorteia(COMIDAS)].join("-");
+    verSenha(true); // já nasce à mostra: é para ser anotada
+    const dica = $("#login-dica");
+    // A palavra vai repetida aqui porque o campo é estreito no celular e corta o texto.
+    // `textContent` nos pedaços e `<code>` montado no DOM: nada de HTML vindo de string.
+    dica.textContent = "";
+    dica.append("Anote antes de entrar, não dá para recuperar: ");
+    const palavra = document.createElement("code");
+    palavra.textContent = $("#login-senha").value;
+    dica.append(palavra);
+    dica.classList.remove("hidden");
     erroLogin("");
   };
   $("#btn-pular-login").onclick = irParaInicio;

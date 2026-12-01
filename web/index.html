@@ -11,7 +11,7 @@
   <link rel="manifest" href="manifest.webmanifest">
   <link rel="icon" href="icons/icon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
-  <link rel="stylesheet" href="style.css?v=15">
+  <link rel="stylesheet" href="style.css?v=16">
 </head>
 <body class="no-inicio">
   <!-- Cenário de fundo da tela inicial e da partida: o dia passa conforme as rodadas (game.js troca a classe .on) -->
@@ -40,8 +40,10 @@
         <span class="campo-rotulo">Palavra-chave</span>
         <div class="campo-linha">
           <input id="login-senha" type="password" maxlength="72" autocomplete="off" placeholder="4 caracteres ou mais">
+          <button id="btn-ver-senha" type="button" class="btn-sortear" title="Mostrar a palavra-chave" aria-pressed="false">👁</button>
           <button id="btn-sortear-senha" type="button" class="btn-sortear" title="Sortear uma palavra-chave">🎲 sortear</button>
         </div>
+        <p id="login-dica" class="login-dica hidden"></p>
       </label>
 
       <p class="aviso-senha">
@@ -210,9 +212,9 @@
     </div>
   </div>
 
-  <script src="metrics.js?v=15"></script>
-  <script src="perguntas.js?v=15"></script>
-  <script src="ranking.js?v=15"></script>
-  <script src="game.js?v=15"></script>
+  <script src="metrics.js?v=16"></script>
+  <script src="perguntas.js?v=16"></script>
+  <script src="ranking.js?v=16"></script>
+  <script src="game.js?v=16"></script>
 </body>
 </html>

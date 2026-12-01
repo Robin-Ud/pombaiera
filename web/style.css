@@ -183,8 +183,10 @@ body.em-jogo .hud, body.em-jogo .card, body.no-inicio .rules li {
 .form { background: var(--card); border-radius: 8px; padding: 14px; display: grid; gap: 12px; }
 .campo { display: grid; gap: 4px; }
 .campo-rotulo { font-size: .85rem; color: var(--muted); font-weight: 600; }
-.campo-linha { display: flex; gap: 8px; }
-.campo-linha input { flex: 1; min-width: 0; }
+/* Os botões descem para a linha de baixo quando a tela é estreita: espremidos, o campo ficava
+   com ~138 px e a palavra-chave sorteada não cabia — que é justamente o que precisa ser lido. */
+.campo-linha { display: flex; gap: 8px; flex-wrap: wrap; }
+.campo-linha input { flex: 1 1 180px; min-width: 0; }
 /* font-size: 16px é obrigatório: com menos que isso o iPhone dá zoom sozinho ao focar o campo */
 .campo input {
   width: 100%; padding: 10px; border-radius: 8px;
@@ -293,3 +295,14 @@ kbd {
 }
 .btn-big kbd { margin-left: 6px; }
 button:focus-visible { outline: 2px solid var(--blue); outline-offset: 2px; }
+
+/* Palavra-chave sorteada: fica à mostra para dar tempo de anotar, porque não tem recuperação. */
+.login-dica { color: var(--accent); font-size: .85rem; margin-top: 6px; }
+#btn-ver-senha[aria-pressed="true"] { border-color: var(--accent); }
+
+.login-dica code {
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 1rem; color: var(--text);
+  background: var(--field); border-radius: 6px; padding: 2px 6px;
+  user-select: all; /* um toque seleciona a palavra inteira pra copiar */
+}

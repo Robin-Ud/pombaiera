@@ -37,15 +37,13 @@ button:disabled { cursor: default; }
 h1 { font-size: 2rem; margin-bottom: 8px; }
 
 /* ilustrações */
-.hero { position: relative; margin-bottom: 18px; }
-.hero-parque {
-  display: block; width: 100%; height: 180px; object-fit: cover; object-position: center 72%;
-  border-radius: 12px;
-}
-.hero-pombo {
-  position: absolute; right: 6%; bottom: -10px; height: 150px; width: auto;
-  filter: drop-shadow(0 4px 6px #0006);
-}
+/* logo: entra no lugar do texto do título, que fica só para leitor de tela */
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+.logo-titulo { margin: 0 0 10px; line-height: 0; }
+.logo { display: block; width: 100%; height: auto; }
+.logo-pequena { max-width: 260px; margin: 0 auto 14px; }
+/* na tela inicial a logo fica solta sobre o cenário de fundo, sem moldura nenhuma */
+.logo-inicial { max-width: 420px; margin: 0 auto 16px; filter: drop-shadow(0 3px 10px #000a); }
 .end-pombo { display: block; height: 110px; width: auto; margin-bottom: 10px; }
 .narra { display: flex; gap: 10px; align-items: flex-start; margin-bottom: 14px; }
 .narra .avatar { flex: none; width: 52px; height: auto; margin-top: 2px; }
@@ -180,6 +178,108 @@ body.em-jogo .hud, body.em-jogo .card, body.no-inicio .rules li {
 .prize-text { color: var(--text) !important; font-weight: 600; }
 .level-label { font-weight: 600; color: var(--good); }
 .level h2 { font-size: 1.8rem; text-transform: capitalize; }
+
+/* tela de entrada */
+.form { background: var(--card); border-radius: 8px; padding: 14px; display: grid; gap: 12px; }
+.campo { display: grid; gap: 4px; }
+.campo-rotulo { font-size: .85rem; color: var(--muted); font-weight: 600; }
+.campo-linha { display: flex; gap: 8px; }
+.campo-linha input { flex: 1; min-width: 0; }
+/* font-size: 16px é obrigatório: com menos que isso o iPhone dá zoom sozinho ao focar o campo */
+.campo input {
+  width: 100%; padding: 10px; border-radius: 8px;
+  font: inherit; font-size: 16px; color: var(--text);
+  background: var(--field); border: 2px solid var(--line);
+}
+.campo input:focus { outline: none; border-color: var(--blue); }
+.campo input::placeholder { color: var(--muted); opacity: .7; }
+.btn-sortear {
+  flex: none; padding: 10px 12px; border-radius: 8px; white-space: nowrap;
+  font-size: .9rem; font-weight: 600;
+  background: var(--field); color: var(--text); border: 2px solid var(--line);
+}
+.btn-sortear:hover { border-color: var(--accent); }
+/* o aviso mais importante da tela: palavra-chave não é senha */
+.aviso-senha {
+  background: rgba(233, 185, 73, .12); border-left: 4px solid var(--accent);
+  border-radius: 6px; padding: 10px 12px; font-size: .9rem;
+}
+.aviso-senha b { color: var(--accent); }
+.login-erro { color: var(--bad); font-size: .9rem; font-weight: 600; }
+.btn-pular { display: block; width: 100%; padding: 8px; color: var(--blue); font-size: .95rem; text-align: center; }
+.btn-pular:hover { text-decoration: underline; }
+.pular-nota { color: var(--muted); font-size: .8rem; text-align: center; margin-top: -8px; }
+
+/* "Jogando como…" na tela inicial */
+.quem-sou { color: var(--muted); font-size: .9rem; margin-bottom: 10px; }
+.quem-sou b { color: var(--text); }
+.btn-sair { color: var(--blue); font-size: .85rem; padding: 2px 6px; }
+.btn-sair:hover { text-decoration: underline; }
+
+/* ranking */
+.ranking-h1 { font-size: 1.6rem; margin-bottom: 12px; }
+.abas { display: flex; gap: 6px; margin-bottom: 10px; }
+.aba {
+  flex: 1; padding: 8px 6px; border-radius: 8px; font-size: .85rem; font-weight: 600;
+  background: var(--field); color: var(--muted); border: 2px solid var(--line);
+}
+.aba.on { color: #2b2210; background: var(--accent); border-color: var(--accent); }
+/* minmax(0, 1fr): sem isso a linha estica a largura da tela num nome de 16 letras */
+.placar { display: grid; grid-template-columns: minmax(0, 1fr); gap: 4px; margin-bottom: 16px; }
+.placar-linha {
+  display: flex; align-items: center; gap: 5px; min-width: 0;
+  background: var(--card); border-radius: 8px; padding: 8px;
+  font-size: .9rem; border: 2px solid transparent;
+}
+.placar-linha.eu { border-color: var(--accent); }
+.placar-pos { flex: none; min-width: 1.4em; color: var(--muted); font-weight: 700; font-variant-numeric: tabular-nums; }
+.placar-nome { flex: 1; min-width: 0; font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.placar-faixa { flex: none; color: var(--blue); font-size: .72rem; }
+.placar-pop { flex: none; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.placar-olho, .placar-quando { flex: none; color: var(--muted); font-size: .78rem; white-space: nowrap; }
+.placar-aviso { color: var(--muted); font-size: .9rem; background: var(--card); border-radius: 8px; padding: 12px; }
+
+/* a lenda do Gavião Fantasma, na tela inicial */
+.lenda {
+  display: flex; gap: 10px; align-items: center;
+  background: rgba(31, 56, 62, .9); border-left: 4px solid var(--bad);
+  border-radius: 8px; padding: 10px 12px; margin-bottom: 12px;
+}
+.lenda-texto { font-size: .9rem; font-style: italic; color: var(--muted); }
+
+/* o chefão não tem desenho: é silhueta escura com dois olhos brilhando (CSS puro) */
+.chefao-olhos {
+  flex: none; display: block; width: 34px; height: 12px;
+  background:
+    radial-gradient(circle 5px at 7px 6px, #fff 0 18%, var(--bad) 40% 60%, transparent 68%),
+    radial-gradient(circle 5px at 27px 6px, #fff 0 18%, var(--bad) 40% 60%, transparent 68%);
+  filter: drop-shadow(0 0 6px var(--bad));
+  animation: pisca 4.5s ease-in-out infinite;
+}
+.chefao-olhos.grande { width: 100px; height: 34px; margin: 0 auto;
+  background:
+    radial-gradient(circle 13px at 22px 17px, #fff 0 16%, var(--bad) 38% 58%, transparent 66%),
+    radial-gradient(circle 13px at 78px 17px, #fff 0 16%, var(--bad) 38% 58%, transparent 66%);
+  filter: drop-shadow(0 0 18px var(--bad));
+}
+@keyframes pisca {
+  0%, 44%, 52%, 100% { opacity: 1; }
+  48% { opacity: .15; }
+}
+.chefao-silhueta {
+  display: grid; place-items: center; height: 140px; border-radius: 8px;
+  background: radial-gradient(70% 80% at 50% 62%, #060d0f 0 45%, #0b1518 75%, transparent 100%), #0d181c;
+}
+.modal-box.chefao h2 { color: var(--bad); font-size: 1.5rem; }
+/* vida do chefão: cor de perigo, nunca a --good da barra do bando */
+.chefao-hud { display: flex; align-items: center; gap: 10px; }
+.chefao-bar { background: var(--bad); }
+.chefao-vida-texto { color: var(--bad); font-size: .8rem; white-space: nowrap; }
+.end-chefao { color: var(--accent); font-weight: 600; margin-bottom: 12px; }
+
+@media (prefers-reduced-motion: reduce) {
+  .chefao-olhos { animation: none; }
+}
 
 @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
 

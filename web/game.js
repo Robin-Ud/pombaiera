@@ -644,6 +644,25 @@ if (typeof document !== "undefined") {
     Metrics.flush();
     state.survived = survived;
 
+    // Manda a partida pro placar. Quem jogou sem nome, sem rede ou em partida de teste
+    // (?auto, ?seed, ?debug, ?chefao) nem chega a falar com o servidor: o Ranking cuida
+    // disso sozinho e devolve ok: false, que aqui vira "sem posição" em vez de erro.
+    const R = typeof Ranking !== "undefined" ? Ranking : (typeof window !== "undefined" ? window.Ranking : null);
+    const elPos = $("#end-posicao");
+    if (elPos) elPos.classList.add("hidden");
+    if (R) {
+      R.salvarPartida({ pop: state.pop, faixa: band.name, sobreviveu: survived, chefaoDerrotado: venceuChefao })
+        .then((r) => {
+          if (!r.ok || !elPos) return;
+          // A partida pode ter acabado e a pessoa já ter saído da tela final: só mostra se ainda está nela.
+          elPos.textContent = r.posicao
+            ? `Você está em ${r.posicao}º no ranking, com ${r.melhor_pop} pombos.`
+            : `Seu melhor bando tem ${r.melhor_pop} pombos.`;
+          elPos.classList.remove("hidden");
+        })
+        .catch(() => { /* placar fora do ar: a tela final funciona do mesmo jeito */ });
+    }
+
     show("screen-end");
     if (DEBUG) console.log(`FIM survived=${survived} pop=${state.pop} band=${band.name}`);
   }

@@ -80,7 +80,7 @@ create table if not exists public.jogadores (
   token             uuid not null default gen_random_uuid(),  -- o "crachá" que o jogo guarda no aparelho
   criado_em         timestamptz not null default now(),
   visto_em          timestamptz not null default now(),       -- última vez que apareceu (base da limpeza)
-  melhor_pop        int not null default 0 check (melhor_pop between 0 and 500),
+  melhor_pop        int not null default 0 check (melhor_pop between 0 and 1000),
   melhor_faixa      text,                   -- faixa em que fez o recorde (ninho/bando/colônia/metrópole)
   partidas          int not null default 0,
   chefoes           int not null default 0,
@@ -106,6 +106,13 @@ alter table public.jogadores add column if not exists ultimo_chefao_em timestamp
 
 -- Índice único fora do `create table` pra poder ser idempotente de verdade.
 -- É ele que impede dois "Fulano" (ver normaliza_nome: o anti-impersonação vem de brinde).
+-- O `create table if not exists` acima NÃO altera o check de uma tabela que já existe, então o
+-- limite de `melhor_pop` é refeito aqui — foi preciso quando a medição mostrou que jogo perfeito
+-- com chefão chega a 658 pombos e o limite antigo (500) RECUSAVA a pontuação de quem jogou melhor.
+alter table public.jogadores drop constraint if exists jogadores_melhor_pop_check;
+alter table public.jogadores add constraint jogadores_melhor_pop_check
+  check (melhor_pop between 0 and 1000);
+
 create unique index if not exists jogadores_nome_norm_idx on public.jogadores (nome_norm);
 create index if not exists jogadores_ranking_idx on public.jogadores (melhor_pop desc, chefoes desc, criado_em);
 
@@ -467,7 +474,7 @@ begin
     return jsonb_build_object('ok', false);
   end if;
 
-  if p_pop is null or p_pop < 0 or p_pop > 500 then
+  if p_pop is null or p_pop < 0 or p_pop > 1000 then
     return jsonb_build_object('ok', false, 'erro', 'pontuação inválida');
   end if;
 
@@ -494,7 +501,7 @@ begin
          melhor_faixa   = case when p_pop > melhor_pop then v_faixa else melhor_faixa end,
          partidas       = partidas + 1,
          chefoes        = chefoes + case when v_chefao then 1 else 0 end,
-         suspeito       = suspeito or p_pop > 300,
+         suspeito       = suspeito or p_pop > 700,
          visto_em       = now(),
          partida_em     = null,
          partida_chefao = false

@@ -9,7 +9,8 @@ const Metrics = (() => {
   const SUPABASE_URL = "https://mrikgmovjiboencrwqci.supabase.co";
   const SUPABASE_KEY = "sb_publishable_kv1bo9f3hcfjLCF3_Vs0_g_zEvHpOTP";
 
-  const VERSION = 9;
+  // 10 = ranking, nome de jogador e o chefão. O recorte do relatório da turma é a versão 9.
+  const VERSION = 10;
   const QUEUE_KEY = "jogo-do-pombo-fila";
   const PLAYER_KEY = "jogo-do-pombo-jogador";
   const TESTER_KEY = "jogo-do-pombo-teste";

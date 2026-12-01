@@ -20,6 +20,8 @@ no Supabase. Só você consegue ver as anotações.
    const SUPABASE_KEY = "sb_publishable_...";
    ```
    Essa chave pode ficar pública: com ela só dá para *acrescentar* anotações, nunca ler, apagar ou mudar.
+   (Desde o ranking ela também **lê o placar**, que é público de propósito. O que continua valendo é
+   que ela não lê `public.events`, não lê a tabela de jogadores e não enxerga palavra-chave nenhuma.)
 5. Faça commit e push. O GitHub Pages publica sozinho. Quem já tem o app instalado recebe a
    versão nova na segunda vez que abrir.
 
@@ -90,3 +92,40 @@ a página fala com o `ao_vivo.py`, e só ele fala com o Supabase. Nunca cole ess
 Primeiro guarde uma cópia (fica em `metricas/backups/`, fora do git), depois rode no SQL Editor:
 `delete from public.events;` e dê F5 no painel. Não use `truncate ... restart identity`: o painel aberto
 se guia pelo número do último evento e ficaria esperando números que já passaram.
+
+## Ranking e o Gavião Fantasma
+
+O placar mora no mesmo banco, em `ranking.sql`. Cole no **SQL Editor** e clique em **Run** — pode
+rodar de novo sempre, não perde dado.
+
+Nenhuma tabela nova é visível para a chave pública: tudo passa por funções. Para conferir isso na
+prática, rode `python3 metricas/testar_ranking.py` — ele tenta ler o banco com a chave pública e
+espera levar 401 em tudo.
+
+### Tirar um nome do ranking
+Se alguém puser um nome ofensivo, no **SQL Editor**:
+
+```sql
+update public.jogadores set oculto = true where nome_norm = 'nomeruim';
+```
+
+O nome normalizado é minúsculo e sem acento, hífen ou espaço: "Zé-Pombo" vira `zepombo`. Esconder é
+melhor que apagar, porque é reversível e não derruba a façanha do chefão do mural. Para fechar o
+placar inteiro de uma vez: `update public.jogo_contador set ranking_aberto = false where id = 1;`
+
+### Mexer na raridade do chefão
+```sql
+update public.jogo_contador set chefao_a_cada = 25, pity_horas = 72 where id = 1;
+```
+`chefao_a_cada` é a garantia dura (a chance cresce até lá) e `pity_horas` é quanto tempo sem
+aparecer faz a próxima partida ser dele na certa. Para testar sem esperar, ponha `chefao_a_cada = 1`
+e devolva depois. No navegador, `?chefao` força a luta sem falar com o servidor (e essa partida não
+entra nas métricas).
+
+### Limpeza dos inativos
+Quem não joga há 3 meses é apagado todo dia às 04:17 UTC pelo `pg_cron` (job `pombo-limpar-inativos`).
+A façanha no mural do chefão fica, com o nome da época — é folclore, não cadastro.
+
+```sql
+select jobname, schedule, active from cron.job where jobname = 'pombo-limpar-inativos';
+```

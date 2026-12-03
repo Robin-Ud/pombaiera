@@ -278,6 +278,7 @@ body.em-jogo .hud, body.em-jogo .card, body.no-inicio .rules li {
 .chefao-bar { background: var(--bad); }
 .chefao-vida-texto { color: var(--bad); font-size: .8rem; white-space: nowrap; }
 .end-chefao { color: var(--accent); font-weight: 600; margin-bottom: 12px; }
+.end-chefao.escapou { color: var(--muted); font-weight: 400; text-align: center; }
 /* Posição no ranking, preenchida quando o placar responde (pode não vir: sem nome, sem rede). */
 .end-posicao { color: var(--muted); font-size: .95rem; text-align: center; margin-bottom: 14px; }
 

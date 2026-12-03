@@ -627,9 +627,16 @@ if (typeof document !== "undefined") {
         : `Seu bando não resistiu na rodada ${state.round}.`);
 
     const elChefao = $("#end-chefao");
+    // Sobreviver aos três golpes não é derrotar: só o golpe em que a boa escolha dá certo tira vida.
+    // Sem este aviso, quem sobrevive fica achando que venceu e não entende por que o mural não mudou.
+    const escapou = survived && naLuta && !venceuChefao;
     if (elChefao) {
       if (venceuChefao) elChefao.textContent = `🪶 Você derrotou ${bossNome}! Pouquíssimos bandos conseguem.`;
-      elChefao.classList.toggle("hidden", !venceuChefao);
+      else if (escapou) elChefao.textContent =
+        `Seu bando sobreviveu, mas ${bossNome} escapou com vida ${state.boss.vida}/${BOSS_VIDA}. ` +
+        `Para derrotá-lo, os três golpes precisam dar certo.`;
+      elChefao.classList.toggle("hidden", !venceuChefao && !escapou);
+      elChefao.classList.toggle("escapou", escapou);
     }
     $("#stats").innerHTML = `
       <div class="stat"><b>${state.bestChoices}/${played}</b><span>boas escolhas</span></div>

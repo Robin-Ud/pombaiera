@@ -14,7 +14,8 @@ mundo vê. Dá pra jogar sem nome, só não entra no placar. Nome parado há 3 m
 E tem o **Gavião Fantasma**: um chefão raro, sorteado pelo servidor, que aparece em média a cada
 17 partidas e no máximo a cada 25 (mais a regra de que, se ninguém o vê há 3 dias, a próxima
 partida é dele). Quem o encontra enfrenta três golpes depois da última rodada, e quem derrota
-entra num mural à parte. Jogando bem, dá pra vencer em ~19% das vezes.
+entra num mural à parte. Sobreviver não basta: cada golpe só tira vida do Gavião quando a boa
+escolha dá certo, então jogando bem dá pra vencer em ~19% das vezes.
 
 Trabalho da faculdade (ESALQ/USP).
 
